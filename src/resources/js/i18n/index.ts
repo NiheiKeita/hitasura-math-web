@@ -227,27 +227,63 @@ const messages = {
             },
         },
         articles: {
-            metaTitle: '数学の勉強が進む記事まとめ',
+            metaTitle: '中学・高校数学の「わからない」を図で解く',
             metaDescription:
-                '因数分解・素因数分解・最大公約数・最小公倍数・微分・積分など、数学学習を進めるための記事をまとめています。',
+                '移項・文章題・一次関数・平方根から、二次関数・三角比・確率・数列・微積分まで。中学生・高校生の具体的なつまずきを、図解と解説つき練習問題でほどく数学の学習サイトです。',
             hero: {
-                eyebrow: 'Articles',
-                title: '数学の勉強が進む記事まとめ',
+                eyebrow: '中学・高校数学の学習ノート',
+                title: '中学・高校数学の「わからない」を図で解く',
                 description:
-                    '因数分解の勉強法や、因数分解アプリの活用方法をわかりやすく整理。迷ったときに戻ってこれる、実践向けの学習ガイドを集めています。',
+                    '移項の符号で迷う。文章題の式が立たない。平方完成の意味が見えない。そんな具体的なつまずきから、図と途中式をたどって考え直せる解説を集めました。',
             },
             readTimeLabel: '読む目安',
             readTimeUnit: '分',
             readCta: '記事を読む →',
             cta: {
-                eyebrow: 'Factorization App',
-                title: '因数分解の勉強を、アプリで習慣に。',
+                eyebrow: 'ひたすら数学で復習',
+                title: '理解した計算を、アプリでも練習する',
                 description:
-                    'ひたすら数学は、因数分解をテンポよく反復できる学習アプリです。短時間でも毎日続けやすく、苦手克服にぴったり。',
+                    'ひたすら数学では、因数分解や分数の約分・通分、微分・積分などを練習できます。ストアで対応する内容を確かめて、復習したい単元に使ってみてください。',
                 appStore: 'App Storeで見る',
                 googlePlay: 'Google Playで見る',
             },
             items: [
+                {
+                    title: '分数の割り算はなぜ逆数をかける？',
+                    subtitle: '「何個分」をテープ図で考える',
+                    description: '3/4 ÷ 1/2を図から考え、逆数をかける理由と、答えが大きくなる理由を解説します。',
+                    href: '/articles/fraction-division',
+                    badge: '分数',
+                    readTime: '8',
+                    keywords: ['分数の割り算', '逆数', '図解'],
+                },
+                {
+                    title: '因数分解のやり方を面積図で理解する',
+                    subtitle: '足して5、かけて6になる2数を探す理由',
+                    description: '長方形の面積から因数分解を考え、共通因数・符号・展開での検算まで練習します。',
+                    href: '/articles/factorization-area',
+                    badge: '因数分解',
+                    readTime: '9',
+                    keywords: ['因数分解', '面積図', '練習問題'],
+                },
+                {
+                    title: '微分は何を求めている？',
+                    subtitle: 'y＝x²の傾きが2xになるまで',
+                    description: '2点の間隔を小さくすると何が起こるか。平均の変化率から、導関数と接線の式まで説明します。',
+                    href: '/articles/derivative-meaning',
+                    badge: '微分',
+                    readTime: '9',
+                    keywords: ['微分係数', '導関数', '接線'],
+                },
+                {
+                    title: '定積分と面積はどう違う？',
+                    subtitle: 'マイナスの面積と積分定数C',
+                    description: '積分が0でも面積が0とは限らない理由を、三角形の図と区間を分ける例題で確かめます。',
+                    href: '/articles/integral-signed-area',
+                    badge: '積分',
+                    readTime: '9',
+                    keywords: ['定積分', '面積', '積分定数'],
+                },
                 {
                     title: '中学数学の勉強法まとめ',
                     subtitle: 'アプリ学習で苦手を克服する完全ガイド',
@@ -339,13 +375,13 @@ const messages = {
                     keywords: ['因数分解 素因数分解 違い', '中学数学', '使い分け'],
                 },
                 {
-                    title: '因数分解と式の展開の違いを完全解説',
-                    subtitle: '中学数学で迷わなくなる考え方',
+                    title: '展開と因数分解の違い｜同じ長方形を2通りに読む',
+                    subtitle: '面積図で読み分ける、積と和の形',
                     description:
-                        '因数分解と式の展開の違いを一言で整理し、使い分けのポイントを解説。迷いやすい人向けの基礎ガイド。',
+                        '展開の4つの積、因数分解との逆の関係、方程式での使い分けを図と問題で確かめます。',
                     href: '/articles/factorization-vs-expansion',
                     badge: '基礎理解',
-                    readTime: '6',
+                    readTime: '7',
                     keywords: ['因数分解 展開 違い', '中学数学', '使い分け'],
                 },
                 {
@@ -359,13 +395,13 @@ const messages = {
                     keywords: ['最大公約数 最小公倍数 違い', '中学数学', '使い分け'],
                 },
                 {
-                    title: '分数の約分と通分の考え方を完全解説',
-                    subtitle: '中学数学で迷わなくなる基本整理',
+                    title: '約分と通分の違い｜分数の大きさを変えずに、目盛りを変える',
+                    subtitle: '分数の値を変えずに、目盛りを変える',
                     description:
-                        '約分と通分の違いを一言で整理し、最大公約数・最小公倍数との関係も解説。迷いやすい人向けの基礎ガイド。',
+                        '2/3と4/6が同じ量になる図から、通分で分母を足さない理由と約分の使い方を説明します。',
                     href: '/articles/fraction-reduction-vs-common-denominator',
                     badge: '基礎理解',
-                    readTime: '6',
+                    readTime: '8',
                     keywords: ['約分 通分 違い', '分数 計算', '中学数学'],
                 },
                 {

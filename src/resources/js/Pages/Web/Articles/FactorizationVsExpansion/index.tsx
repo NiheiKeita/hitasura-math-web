@@ -1,4 +1,6 @@
 import React from 'react'
+import { LessonBody } from '@/Components/MathLesson'
+import { expansionMeaning } from '../lessons/expansionMeaning'
 import ArticleLayout from '@/Components/ArticleLayout'
 import ArticleCta from '@/Components/ArticleCta'
 import ArticleSection, { ArticleSubsection } from '@/Components/ArticleSection'
@@ -15,13 +17,13 @@ export const FactorizationVsExpansion = React.memo(function FactorizationVsExpan
             title={
                 isEn
                     ? 'Factorization vs Expansion: A Clear Explanation'
-                    : '因数分解と式の展開の違いを完全解説'
+                    : expansionMeaning.title
             }
-            subtitle={isEn ? 'How to avoid confusion in junior high math' : '中学数学で迷わなくなる考え方'}
+            subtitle={isEn ? 'How to avoid confusion in junior high math' : '面積図でわかる・解説つき練習問題あり'}
             description={
                 isEn
                     ? 'A one-sentence difference, how to tell them apart, and how to choose the right one.'
-                    : '因数分解と式の展開の違いを一言で整理し、使い分けのポイントを解説。迷いやすい人向けの基礎ガイド。'
+                    : expansionMeaning.description
             }
             tags={isEn ? ['factorization vs expansion', 'junior high math', 'how to choose'] : ['因数分解 展開 違い', '中学数学', '使い分け']}
         >
@@ -87,70 +89,7 @@ export const FactorizationVsExpansion = React.memo(function FactorizationVsExpan
                     />
                 </>
             ) : (
-                <>
-                    <ArticleSection title="因数分解と式の展開で迷っていませんか？">
-                        <ul className="list-inside list-disc space-y-2 text-[#475569]">
-                            <li>名前が似ていてごちゃごちゃになる</li>
-                            <li>問題を見るたびにどっちを使うか迷う</li>
-                            <li>手順は覚えたけど意味が分からない</li>
-                        </ul>
-                        <p>
-                            これはとてもよくある悩みです。因数分解と式の展開は中学数学で必ず混乱しやすい組み合わせです。
-                        </p>
-                    </ArticleSection>
-
-                    <ArticleSection title="因数分解と式の展開の違いを一言で言うと">
-                        <ul className="list-inside list-disc space-y-2 text-[#475569]">
-                            <li>
-                                <strong>因数分解：足し算の式をかけ算に戻す</strong>
-                            </li>
-                            <li>
-                                <strong>展開：かけ算の式を足し算に広げる</strong>
-                            </li>
-                        </ul>
-                    </ArticleSection>
-
-                    <ArticleSection title="因数分解の例">
-                        <p className="rounded-2xl bg-slate-50 p-5 font-mono text-sm text-[#0F172A]">
-                            x<sup>2</sup> + 5x = x(x + 5)
-                        </p>
-                    </ArticleSection>
-
-                    <ArticleSection title="展開の例">
-                        <p className="rounded-2xl bg-slate-50 p-5 font-mono text-sm text-[#0F172A]">
-                            (x + 2)(x + 3) = x<sup>2</sup> + 5x + 6
-                        </p>
-                    </ArticleSection>
-
-                    <ArticleSection title="問題を見たときの見分け方">
-                        <ArticleSubsection title="すでにかけ算の形なら">
-                            <p>展開です。</p>
-                        </ArticleSubsection>
-                        <ArticleSubsection title="足し算の形なら">
-                            <p>因数分解です。</p>
-                        </ArticleSubsection>
-                    </ArticleSection>
-
-                    <ArticleSection title="なぜ混乱するのか">
-                        <p>
-                            方向を意識せずに暗記している人が多いからです。
-                        </p>
-                    </ArticleSection>
-
-                    <ArticleSection title="まとめ｜因数分解と展開で一番大切なこと">
-                        <ul className="list-inside list-disc space-y-2 text-[#475569]">
-                            <li>因数分解は足し算→かけ算</li>
-                            <li>展開はかけ算→足し算</li>
-                            <li>式の形で判断する</li>
-                        </ul>
-                    </ArticleSection>
-
-                    <ArticleCta
-                        eyebrow="Factorization App"
-                        title="因数分解と展開を、アプリで整理しよう"
-                        description="因数分解と展開は現在開発中です（COMING SOON）。"
-                    />
-                </>
+                <LessonBody lesson={expansionMeaning} />
             )}
         </ArticleLayout>
     )

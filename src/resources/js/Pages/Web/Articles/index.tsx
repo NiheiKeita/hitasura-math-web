@@ -2,18 +2,10 @@ import React, { useMemo } from 'react'
 import { Head, usePage } from '@inertiajs/react'
 import SiteHeader from '@/Components/SiteHeader'
 import WebFooter from '@/Components/WebFooter'
+import { ArticleDiscovery } from '@/Components/ArticleDiscovery'
+import { studyArticles, classifyExistingArticles, type Article } from '@/lib/articleCatalog'
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from '@/lib/storeUrls'
 import { useI18n, withLocale } from '@/i18n'
-
-type Article = {
-    title: string
-    subtitle: string
-    description: string
-    href: string
-    badge: string
-    readTime: string | number
-    keywords: ReadonlyArray<string>
-}
 
 export const Articles = React.memo(function Articles() {
     const { messages, locale } = useI18n()
@@ -50,12 +42,8 @@ export const Articles = React.memo(function Articles() {
 
             <main>
                 <section className="relative overflow-hidden border-b border-slate-100">
-                    <div className="pointer-events-none absolute inset-0">
-                        <div className="absolute -left-20 top-10 h-56 w-56 rounded-full bg-[#1E3A8A]/5" />
-                        <div className="absolute right-0 top-24 h-44 w-44 rounded-full bg-[#2DD4BF]/10" />
-                    </div>
                     <div className="relative mx-auto max-w-6xl px-5 py-14 md:px-10 md:py-20">
-                        <p className="text-xs font-semibold tracking-[0.3em] text-[#1E3A8A]">
+                        <p className="text-sm font-semibold text-teal-800">
                             {messages.articles.hero.eyebrow}
                         </p>
                         <h1 className="mt-4 text-3xl font-extrabold text-[#0F172A] md:text-5xl">
@@ -68,6 +56,9 @@ export const Articles = React.memo(function Articles() {
                 </section>
 
                 <section className="mx-auto max-w-6xl px-5 py-12 md:px-10 md:py-16">
+                    {locale === 'ja' ? (
+                        <ArticleDiscovery articles={[...studyArticles, ...classifyExistingArticles(articles)]} />
+                    ) : (
                     <div className="grid gap-6 md:grid-cols-2">
                         {articles.map((article) => (
                             <a
@@ -107,6 +98,7 @@ export const Articles = React.memo(function Articles() {
                             </a>
                         ))}
                     </div>
+                    )}
 
                     <div className="mt-12 rounded-3xl bg-[#1E3A8A] px-6 py-10 text-white md:px-10">
                         <div className="grid gap-6 md:grid-cols-[1.2fr_0.8fr] md:items-center">

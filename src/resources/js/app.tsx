@@ -11,7 +11,7 @@ const appName = import.meta.env.VITE_APP_NAME || 'ひたすら数学'
 createInertiaApp({
     // title: (title) => `${title} - ${appName}`,
     title: (title) => `${title} ${appName}`,
-    resolve: (name) => resolvePageComponent(`./Pages/${name}/index.tsx`, import.meta.glob('./Pages/**/*.tsx')),
+    resolve: (name) => resolvePageComponent(`./Pages/${name}/index.tsx`, import.meta.glob('./Pages/**/index.tsx')),
     setup({ el, App, props }) {
         initLocale()
         const root = createRoot(el)
