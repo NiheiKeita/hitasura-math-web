@@ -5,6 +5,11 @@
 @tailwind utilities;
 
 @layer components {
+  .article-content {
+    line-height: 2;
+    overflow-wrap: anywhere;
+  }
+
   .article-content strong {
     color: rgb(13 148 136);
   }

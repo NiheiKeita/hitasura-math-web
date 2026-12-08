@@ -4,31 +4,34 @@ on: [pull_request]
 
 jobs:
   phpunit:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: ./src
     steps:
       - uses: actions/checkout@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: dokcer-compose up
         run: |
-          docker compose up -d
+          docker compose up -d app
       - name: composer install
         run: |
-          docker compose exec app composer install
+          docker compose exec -T app composer install --no-interaction
       - name: Laravel Settings
         run: |
           docker compose exec -T app cp .env.example .env
           docker compose exec -T app php artisan key:generate
       - name: Run PHPStan
-        run: docker compose exec app vendor/bin/phpstan analyze
+        run: docker compose exec -T app vendor/bin/phpstan analyze
       - name: composer phpcs .
         run: |
-          docker compose exec app composer phpcs .
+          docker compose exec -T app composer phpcs .
       - name: phpunit
         run: |
-          docker compose exec app vendor/bin/phpunit --debug
+          docker compose exec -T app vendor/bin/phpunit --debug
           
       - name: npm
         run: |
@@ -39,10 +42,11 @@ jobs:
         run: npm run type-check
       - name: Build Storybook 
         run: npm run build-storybook
-      - name: Serve Storybook
-        run: npx serve storybook-static -l 6006 &
       - name: Install Playwright with dependencies
-        run: npx playwright install --with-deps
+        run: npx playwright install --with-deps chromium
       - name: storybookTest
-        run: npm run test-storybook
+        run: |
+          python3 -m http.server 6006 --bind 127.0.0.1 --directory storybook-static > "$RUNNER_TEMP/storybook.log" 2>&1 &
+          npx --no-install wait-on http://127.0.0.1:6006
+          npx --no-install test-storybook --url http://127.0.0.1:6006
 
