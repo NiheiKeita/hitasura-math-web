@@ -28,6 +28,6 @@ export const inequalitySign: Lesson = {
         { question: '3x−2≦7を解こう。', answer: '3x≦9、x≦3。正の3で割るので不等号の向きは変わりません。' },
         { question: 'x≧2とx＜5を両方満たす範囲は？', answer: '2≦x＜5。2は含み、5は含みません。' },
     ],
-    related: [{ href: '/articles/negative-multiplication', title: 'マイナスをかける計算の意味' }, { href: '/articles/equation-transposition', title: '移項と、両辺に同じ操作をすること' }],
+    related: [{ href: '/articles/necessary-sufficient-conditions', title: '不等式の範囲で考える必要条件・十分条件' }, { href: '/articles/negative-multiplication', title: 'マイナスをかける計算の意味' }, { href: '/articles/equation-transposition', title: '移項と、両辺に同じ操作をすること' }],
     practice: '不等号を変えた行には、小さく「−2で割る」などの理由を書き添えます。最後に範囲内の数を1つ代入すると、向きを逆にしたかを確かめられます。',
 }

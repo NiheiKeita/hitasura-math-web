@@ -1,6 +1,6 @@
 import registry from '../../data/articles.json'
 
-export type Grade = '中1' | '中2' | '中3' | '高校' | '学習ガイド'
+export type Grade = '小学' | '中1' | '中2' | '中3' | '高校' | '学習ガイド'
 
 export type Article = {
     title: string
@@ -59,6 +59,7 @@ export const learningPaths = [
     { title: '二次関数を最初から確認したい', steps: [
         { title: '展開と因数分解', slug: 'factorization-vs-expansion' },
         { title: '平方完成', slug: 'completing-square' },
+        { title: '解の公式', slug: 'quadratic-formula' },
         { title: '最大・最小', slug: 'quadratic-max-min' },
         { title: '判別式', slug: 'quadratic-discriminant' },
     ] },
@@ -66,6 +67,23 @@ export const learningPaths = [
         { title: '同じ起こりやすさ', slug: 'probability-basics' },
         { title: '順列と組合せ', slug: 'permutations-combinations' },
         { title: '条件付き確率', slug: 'conditional-probability' },
+        { title: '期待値', slug: 'expected-value' },
+    ] },
+    { title: '割合・速さの文章題が苦手', steps: [
+        { title: '割合と百分率', slug: 'percentage-ratio' },
+        { title: '速さ・時間・道のり', slug: 'speed-distance-time' },
+        { title: '文字式の表し方', slug: 'algebraic-expression-rules' },
+        { title: '文章から式へ', slug: 'equation-word-problems' },
+    ] },
+    { title: 'データの読み取りに自信がない', steps: [
+        { title: '平均値・中央値・最頻値', slug: 'mean-median-mode' },
+        { title: '四分位数と箱ひげ図', slug: 'box-plot-quartiles' },
+        { title: '分散と標準偏差', slug: 'variance-standard-deviation' },
+    ] },
+    { title: '三角関数を先へ進めたい', steps: [
+        { title: '正弦定理と余弦定理', slug: 'sine-cosine-law' },
+        { title: '弧度法（ラジアン）', slug: 'radian' },
+        { title: '加法定理', slug: 'trig-addition-formula' },
     ] },
     { title: '指数・対数・数列をつなげたい', steps: [
         { title: '指数法則', slug: 'exponent-laws' },

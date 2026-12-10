@@ -27,6 +27,6 @@ export const completingSquare: Lesson = {
         { question: '3x²＋12x＋1を平方完成しよう。', answer: '3(x²＋4x)＋1＝3{(x＋2)²−4}＋1＝3(x＋2)²−11。括弧内の−4も3倍します。' },
         { question: 'y＝−(x＋1)²＋6の頂点と、xをすべての実数としたときの最大値は？', answer: '頂点は(−1,6)。2乗の前が負なので、x＝−1のとき最大値6です。' },
     ],
-    related: [{ href: '/articles/quadratic-max-min', title: '定義域がある二次関数の最大・最小' }, { href: '/articles/factorization-area', title: '面積図で考える因数分解' }],
+    related: [{ href: '/articles/quadratic-formula', title: '平方完成から導く二次方程式の解の公式' }, { href: '/articles/quadratic-max-min', title: '定義域がある二次関数の最大・最小' }, { href: '/articles/factorization-area', title: '面積図で考える因数分解' }],
     practice: '先頭の係数が1の式で手順を確かめてから、2や−1をくくる式へ進みましょう。最後に展開して元へ戻すことまでを1問とすると、補正する数を忘れにくくなります。',
 }

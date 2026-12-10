@@ -20,7 +20,7 @@ export const NotFound = React.memo(function NotFound() {
                     数学の記事一覧へ
                 </a>
                 <section className="space-y-4">
-                    <h2 className="text-xl font-bold text-slate-900">よく読まれている入口</h2>
+                    <h2 className="text-xl font-bold text-slate-900">つまずきから探す</h2>
                     <ul className="grid gap-3 md:grid-cols-2">
                         {learningPaths.map((path) => (
                             <li key={path.title}>

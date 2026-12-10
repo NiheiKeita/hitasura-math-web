@@ -28,6 +28,6 @@ export const permutationsCombinations: Lesson = {
         { question: '6人から役職のない委員2人を選ぶと何通り？', answer: '6C2＝6×5/2＝15通り。順番を区別しないので2!で割ります。' },
         { question: 'AABCの4文字を全部並べると何通り？', answer: '4!/2!＝24/2＝12通り。同じAの入れ替えを重複としてまとめます。' },
     ],
-    related: [{ href: '/articles/probability-basics', title: '同じ起こりやすさで数える確率の基本' }, { href: '/articles/conditional-probability', title: '条件に合う場合だけを数える確率' }],
+    related: [{ href: '/articles/expected-value', title: '場合の数から期待値を求める' }, { href: '/articles/probability-basics', title: '同じ起こりやすさで数える確率の基本' }, { href: '/articles/conditional-probability', title: '条件に合う場合だけを数える確率' }],
     practice: '問題文を読んだら「入れ替えると別か」「同じものを使えるか」を先にメモします。小さい人数で書き出してから公式と比べると、重複を割る意味を確認できます。',
 }

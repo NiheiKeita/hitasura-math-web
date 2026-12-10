@@ -28,6 +28,6 @@ export const circleAngles: Lesson = {
         { question: 'ABが直径、Pはそれ以外の円周上の点。∠APBは？', answer: '90°。半円に対する中心角180°の半分です。' },
         { question: 'PとQが同じ弧ABを見込み、∠APB＝37°。∠AQBは？', answer: '37°。どちらも同じ弧に対する円周角なので等しくなります。中心角なら74°です。' },
     ],
-    related: [{ href: '/articles/pythagorean-theorem', title: '円の中の直角三角形で長さを求める' }, { href: '/articles/trigonometric-ratios', title: '直角三角形の角と辺の比をつなぐ' }],
+    related: [{ href: '/articles/sector-arc-area', title: 'おうぎ形の弧の長さと面積' }, { href: '/articles/pythagorean-theorem', title: '円の中の直角三角形で長さを求める' }, { href: '/articles/trigonometric-ratios', title: '直角三角形の角と辺の比をつなぐ' }],
     practice: '角度を書き込む前に、頂点と弧の両端へ印をつけましょう。公式を選ぶより先に「この角は、どの弧を見ているか」を1つずつ確認します。',
 }

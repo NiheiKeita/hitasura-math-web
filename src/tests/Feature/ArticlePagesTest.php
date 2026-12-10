@@ -70,6 +70,25 @@ class ArticlePagesTest extends TestCase
         }
     }
 
+    public function test_internal_article_links_point_to_registered_articles(): void
+    {
+        $registry = app(ArticleRegistry::class);
+        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(resource_path('js')));
+        foreach ($files as $file) {
+            if (!$file->isFile() || !in_array($file->getExtension(), ['ts', 'tsx'], true)) {
+                continue;
+            }
+            $source = (string) file_get_contents($file->getPathname());
+            preg_match_all('#(?<!images)/articles/([a-z0-9-]+)#', $source, $matches);
+            foreach (array_unique($matches[1]) as $slug) {
+                $this->assertNotNull(
+                    $registry->find($slug),
+                    sprintf('%s links to unknown article "%s"', $file->getFilename(), $slug),
+                );
+            }
+        }
+    }
+
     public function test_unknown_article_returns_404_with_noindex(): void
     {
         $this->get('/articles/no-such-article')
