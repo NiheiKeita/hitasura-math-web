@@ -59,6 +59,9 @@ return [
 
     'asset_url' => env('ASSET_URL'),
 
+    // canonical / og:url / sitemap に使う本番の URL。ステージングでも本番を正とする。
+    'canonical_url' => env('CANONICAL_URL', 'https://hitasura-math.qboad.com'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

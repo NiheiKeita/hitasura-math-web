@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react'
-import { Head, usePage } from '@inertiajs/react'
+import React from 'react'
+import { Head } from '@inertiajs/react'
 import SiteHeader from '@/Components/SiteHeader'
 import WebFooter from '@/Components/WebFooter'
 import { ArticleDiscovery } from '@/Components/ArticleDiscovery'
@@ -9,15 +9,7 @@ import { useI18n, withLocale } from '@/i18n'
 
 export const Articles = React.memo(function Articles() {
     const { messages, locale } = useI18n()
-    const { url } = usePage()
-    const canonicalUrl = useMemo(() => {
-        if (typeof window === 'undefined') return ''
-        return `${window.location.origin}${url}`
-    }, [url])
     const metaTitle = messages.articles.metaTitle
-    const metaDescription = messages.articles.metaDescription
-    const ogImageUrl =
-        typeof window === 'undefined' ? '/images/logo.png' : `${window.location.origin}/images/logo.png`
     const articles: ReadonlyArray<Article> = messages.articles.items
 
     return (
@@ -25,19 +17,7 @@ export const Articles = React.memo(function Articles() {
             className="min-h-screen bg-white text-[#64748B]"
             style={{ fontFamily: '"Zen Kaku Gothic New", "Yu Gothic", sans-serif' }}
         >
-            <Head title={metaTitle}>
-                <meta name="description" content={metaDescription} />
-                <meta property="og:title" content={metaTitle} />
-                <meta property="og:description" content={metaDescription} />
-                <meta property="og:type" content="website" />
-                {canonicalUrl ? <meta property="og:url" content={canonicalUrl} /> : null}
-                <meta property="og:image" content={ogImageUrl} />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content={metaTitle} />
-                <meta name="twitter:description" content={metaDescription} />
-                <meta name="twitter:image" content={ogImageUrl} />
-                {canonicalUrl ? <link rel="canonical" href={canonicalUrl} /> : null}
-            </Head>
+            <Head title={metaTitle} />
             <SiteHeader appStoreUrl={APP_STORE_URL} googlePlayUrl={GOOGLE_PLAY_URL} />
 
             <main>

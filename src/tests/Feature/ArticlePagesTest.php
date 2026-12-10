@@ -2,65 +2,95 @@
 
 namespace Tests\Feature;
 
+use App\Support\ArticleRegistry;
 use Inertia\Testing\AssertableInertia as Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class ArticlePagesTest extends TestCase
 {
-    /** @return array<string, array{string, string}> */
-    public static function articlePages(): array
+    protected function setUp(): void
     {
-        return [
-            'index' => ['/articles', 'Web/Articles'],
-            'negative-multiplication' => ['/articles/negative-multiplication', 'Web/Articles/NegativeMultiplication'],
-            'equation-transposition' => ['/articles/equation-transposition', 'Web/Articles/EquationTransposition'],
-            'simultaneous-equations' => ['/articles/simultaneous-equations', 'Web/Articles/SimultaneousEquations'],
-            'equation-word-problems' => ['/articles/equation-word-problems', 'Web/Articles/EquationWordProblems'],
-            'proportion-inverse' => ['/articles/proportion-inverse', 'Web/Articles/ProportionInverse'],
-            'linear-function-slope' => ['/articles/linear-function-slope', 'Web/Articles/LinearFunctionSlope'],
-            'linear-intersection' => ['/articles/linear-intersection', 'Web/Articles/LinearIntersection'],
-            'square-roots' => ['/articles/square-roots', 'Web/Articles/SquareRoots'],
-            'pythagorean-theorem' => ['/articles/pythagorean-theorem', 'Web/Articles/PythagoreanTheorem'],
-            'similarity-ratio' => ['/articles/similarity-ratio', 'Web/Articles/SimilarityRatio'],
-            'circle-angles' => ['/articles/circle-angles', 'Web/Articles/CircleAngles'],
-            'probability-basics' => ['/articles/probability-basics', 'Web/Articles/ProbabilityBasics'],
-            'completing-square' => ['/articles/completing-square', 'Web/Articles/CompletingSquare'],
-            'quadratic-max-min' => ['/articles/quadratic-max-min', 'Web/Articles/QuadraticMaxMin'],
-            'quadratic-discriminant' => ['/articles/quadratic-discriminant', 'Web/Articles/QuadraticDiscriminant'],
-            'inequality-sign' => ['/articles/inequality-sign', 'Web/Articles/InequalitySign'],
-            'trigonometric-ratios' => ['/articles/trigonometric-ratios', 'Web/Articles/TrigonometricRatios'],
-            'unit-circle' => ['/articles/unit-circle', 'Web/Articles/UnitCircle'],
-            'exponent-laws' => ['/articles/exponent-laws', 'Web/Articles/ExponentLaws'],
-            'logarithms' => ['/articles/logarithms', 'Web/Articles/Logarithms'],
-            'permutations-combinations' => ['/articles/permutations-combinations', 'Web/Articles/PermutationsCombinations'],
-            'conditional-probability' => ['/articles/conditional-probability', 'Web/Articles/ConditionalProbability'],
-            'arithmetic-geometric-sequences' => ['/articles/arithmetic-geometric-sequences', 'Web/Articles/ArithmeticGeometricSequences'],
-            'vector-internal-division' => ['/articles/vector-internal-division', 'Web/Articles/VectorInternalDivision'],
-            'division' => ['/articles/fraction-division', 'Web/Articles/FractionDivision'],
-            'factorization' => ['/articles/factorization-area', 'Web/Articles/FactorizationArea'],
-            'derivative' => ['/articles/derivative-meaning', 'Web/Articles/DerivativeMeaning'],
-            'integral' => ['/articles/integral-signed-area', 'Web/Articles/IntegralSignedArea'],
-            'fractions' => [
-                '/articles/fraction-reduction-vs-common-denominator',
-                'Web/Articles/FractionReductionVsCommonDenominator',
-            ],
-            'expansion' => ['/articles/factorization-vs-expansion', 'Web/Articles/FactorizationVsExpansion'],
-        ];
-    }
-
-    #[DataProvider('articlePages')]
-    public function test_article_route_renders_its_page(string $url, string $component): void
-    {
+        parent::setUp();
         config([
             'app.is_basicauth' => false,
             'app.key' => 'base64:' . base64_encode(str_repeat('a', 32)),
+            'app.canonical_url' => 'https://hitasura-math.qboad.com',
         ]);
         $this->withoutVite();
+    }
+
+    /** @return array<string, array{string}> */
+    public static function articleSlugs(): array
+    {
+        $registry = new ArticleRegistry(__DIR__ . '/../../resources/data/articles.json');
+        $slugs = [];
+        foreach (array_keys($registry->all()) as $slug) {
+            $slugs[$slug] = [$slug];
+        }
+
+        return $slugs;
+    }
+
+    public function test_index_renders_with_collection_meta(): void
+    {
+        $this->get('/articles')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('Web/Articles', false))
+            ->assertSee('<link rel="canonical" href="https://hitasura-math.qboad.com/articles">', false)
+            ->assertSee('"@type":"CollectionPage"', false);
+    }
+
+    #[DataProvider('articleSlugs')]
+    public function test_article_renders_its_page_with_server_side_meta(string $slug): void
+    {
+        $component = ArticleRegistry::component($slug);
         $this->assertFileExists(resource_path('js/Pages/' . $component . '/index.tsx'));
 
-        $this->get($url)
+        $article = app(ArticleRegistry::class)->find($slug);
+        $this->assertNotNull($article);
+
+        $this->get('/articles/' . $slug)
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component($component, false));
+            ->assertInertia(fn (Assert $page) => $page->component($component, false))
+            ->assertSee('<meta name="description" content="' . e($article['description']) . '">', false)
+            ->assertSee('<link rel="canonical" href="https://hitasura-math.qboad.com/articles/' . $slug . '">', false)
+            ->assertSee('"@type":"Article"', false)
+            ->assertSee('"@type":"BreadcrumbList"', false);
+    }
+
+    public function test_registry_entries_have_required_fields(): void
+    {
+        foreach (app(ArticleRegistry::class)->all() as $slug => $article) {
+            $this->assertMatchesRegularExpression('/^[a-z0-9-]+$/', $slug);
+            $this->assertNotSame('', $article['headline'], $slug);
+            $this->assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2}$/', $article['published'], $slug);
+            $this->assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2}$/', $article['updated'], $slug);
+            $this->assertGreaterThanOrEqual(50, mb_strlen($article['description']), $slug . ' description is too short');
+        }
+    }
+
+    public function test_unknown_article_returns_404_with_noindex(): void
+    {
+        $this->get('/articles/no-such-article')
+            ->assertNotFound()
+            ->assertInertia(fn (Assert $page) => $page->component('Web/NotFound', false))
+            ->assertSee('<meta name="robots" content="noindex, follow">', false);
+    }
+
+    public function test_unknown_path_returns_404_instead_of_redirect(): void
+    {
+        $this->get('/this/does/not/exist')->assertNotFound();
+    }
+
+    public function test_sitemap_lists_every_article(): void
+    {
+        $response = $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+
+        foreach (array_keys(app(ArticleRegistry::class)->all()) as $slug) {
+            $response->assertSee('<loc>https://hitasura-math.qboad.com/articles/' . $slug . '</loc>', false);
+        }
     }
 }
