@@ -28,6 +28,6 @@ export const probabilityBasics: Lesson = {
         { question: '2個のサイコロの和が3になる確率は？', answer: '(1,2)、(2,1)の2通りなので2/36＝1/18です。' },
         { question: '偏りのない硬貨を独立に2回投げ、少なくとも1回表が出る確率は？', answer: '全体4通りのうち両方裏は1通り。1−1/4＝3/4です。表裏と裏表は別の結果です。' },
     ],
-    related: [{ href: '/articles/permutations-combinations', title: '場合の数で、順番を区別するか迷ったら' }, { href: '/articles/conditional-probability', title: '条件がついた確率では、分母をどう変える？' }],
+    related: [{ href: '/articles/expected-value', title: '確率を使って平均を求める期待値' }, { href: '/articles/permutations-combinations', title: '場合の数で、順番を区別するか迷ったら' }, { href: '/articles/conditional-probability', title: '条件がついた確率では、分母をどう変える？' }],
     practice: '表や樹形図では、1マスや1本の枝が何を表すかを書き添えましょう。その結果が同じ起こりやすさかを確認してから、分母と分子を数えます。',
 }

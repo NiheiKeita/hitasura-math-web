@@ -28,6 +28,6 @@ export const unitCircle: Lesson = {
         { question: '225°をラジアンで表そう。', answer: '225×π/180＝5π/4です。' },
         { question: '0°≦θ＜360°でcosθ＝−1/2を満たすθは？', answer: '横座標−1/2の点は左上と左下にあります。θ＝120°、240°です。' },
     ],
-    related: [{ href: '/articles/trigonometric-ratios', title: '直角三角形から三角比を確認する' }, { href: '/articles/linear-function-slope', title: 'グラフを座標で読む基本' }],
+    related: [{ href: '/articles/radian', title: '角を長さで測る弧度法（ラジアン）' }, { href: '/articles/trigonometric-ratios', title: '直角三角形から三角比を確認する' }, { href: '/articles/linear-function-slope', title: 'グラフを座標で読む基本' }],
     practice: '値を求めるときは、単位円に点を1つ打ち、符号を先に書きましょう。三角方程式では、同じ横座標・縦座標の点がもう1つないかを探してから答えます。',
 }

@@ -27,6 +27,6 @@ export const linearFunctionSlope: Lesson = {
         { question: '(2,5)、(5,11)を通る直線の式は？', answer: '傾きは(11−5)/(5−2)＝2。5＝2×2＋bよりb＝1。y＝2x＋1です。' },
         { question: 'y＝(1/2)x−2は、x軸とどこで交わる？', answer: 'y＝0を代入し、0＝x/2−2。x＝4なので交点は(4,0)。y切片(0,−2)と区別します。' },
     ],
-    related: [{ href: '/articles/linear-intersection', title: '2本のグラフの交点を求める' }, { href: '/articles/proportion-inverse', title: '比例と一次関数の違い' }],
+    related: [{ href: '/articles/quadratic-function-ax2', title: '変化の割合が一定でない関数y＝ax²' }, { href: '/articles/linear-intersection', title: '2本のグラフの交点を求める' }, { href: '/articles/proportion-inverse', title: '比例と一次関数の違い' }],
     practice: '式からグラフを描くときは、切片の点を打ってから傾きで次の点を取ります。2点から式を求めるときは、その逆に増加量を読み取ってみてください。',
 }

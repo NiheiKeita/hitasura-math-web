@@ -28,6 +28,6 @@ export const pythagoreanTheorem: Lesson = {
         { question: '斜辺10、一方の辺6の直角三角形。残りの辺は？', answer: 'x²＋36＝100よりx²＝64、x＝8です。' },
         { question: '3辺が2、3、4の三角形は直角三角形？', answer: '最長辺4で確かめると2²＋3²＝13、4²＝16。一致しないので直角三角形ではありません。' },
     ],
-    related: [{ href: '/articles/square-roots', title: '√と平方根を使い分ける' }, { href: '/articles/trigonometric-ratios', title: '三角比で辺の長さと角度をつなぐ' }],
+    related: [{ href: '/articles/sine-cosine-law', title: '直角でない三角形にも使える余弦定理' }, { href: '/articles/square-roots', title: '√と平方根を使い分ける' }, { href: '/articles/trigonometric-ratios', title: '三角比で辺の長さと角度をつなぐ' }],
     practice: '図の向きが変わった問題を混ぜ、毎回最初に斜辺へ印をつけてみましょう。求める辺が斜辺なのか、それ以外なのかで、足すか引くかが決まります。',
 }

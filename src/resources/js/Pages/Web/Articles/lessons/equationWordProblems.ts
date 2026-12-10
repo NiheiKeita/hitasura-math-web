@@ -28,6 +28,6 @@ export const equationWordProblems: Lesson = {
         { question: '兄は弟より4歳上で、2人の年齢の和は24歳。弟の年齢をx歳とすると？', answer: '兄はx＋4歳。x＋(x＋4)＝24から2x＝20、x＝10。弟10歳、兄14歳で和24、差4を確認します。' },
         { question: '時速4 kmで45分歩いた距離は？', answer: '45分＝3/4時間。距離は4×3/4＝3 kmです。式の前に時間の単位をそろえます。' },
     ],
-    related: [{ href: '/articles/equation-transposition', title: '方程式の解き方で迷ったら' }, { href: '/articles/proportion-inverse', title: '比例と反比例を、数量の関係から見分ける' }],
+    related: [{ href: '/articles/percentage-ratio', title: '割合の文章題で「もとにする量」を決める' }, { href: '/articles/equation-transposition', title: '方程式の解き方で迷ったら' }, { href: '/articles/proportion-inverse', title: '比例と反比例を、数量の関係から見分ける' }],
     practice: '解けなかった文章題は、すぐ解説の式を覚えるのではなく、xの意味と、等号の左右の単位だけを書いてみてください。式を立てるところまで練習し、計算は別の段階として確認できます。',
 }

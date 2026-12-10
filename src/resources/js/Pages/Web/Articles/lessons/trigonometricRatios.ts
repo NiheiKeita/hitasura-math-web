@@ -28,6 +28,6 @@ export const trigonometricRatios: Lesson = {
         { question: '斜辺8、鋭角θ＝30°。向かいの辺は？', answer: '向かい/8＝sin30°＝1/2なので、向かいは4です。' },
         { question: 'θが鋭角でsinθ＝3/5。cosθは？', answer: 'cos²θ＝1−9/25＝16/25。鋭角では正なのでcosθ＝4/5です。' },
     ],
-    related: [{ href: '/articles/unit-circle', title: '90°を超える角のsin・cosは、単位円で読む' }, { href: '/articles/similarity-ratio', title: '三角比が一定になる理由、相似' }],
+    related: [{ href: '/articles/sine-cosine-law', title: '三角比を使う正弦定理と余弦定理' }, { href: '/articles/unit-circle', title: '90°を超える角のsin・cosは、単位円で読む' }, { href: '/articles/similarity-ratio', title: '三角比が一定になる理由、相似' }],
     practice: '公式を書く前に、指定の角と3辺の役割を図へ書き込みましょう。辺の位置が違う図を混ぜて練習すると、向かい・隣・斜辺で読む練習になります。',
 }

@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { learningPaths, type Grade, type StudyArticle } from '@/lib/articleCatalog'
 
 type Props = { articles: ReadonlyArray<StudyArticle> }
-const grades: ReadonlyArray<Grade | 'すべて'> = ['すべて', '中1', '中2', '中3', '高校', '学習ガイド']
+const grades: ReadonlyArray<Grade | 'すべて'> = ['すべて', '小学', '中1', '中2', '中3', '高校', '学習ガイド']
 const shortcuts = [
     { title: '移項すると符号が変わる理由', slug: 'equation-transposition' },
     { title: '文章題で式が立てられない', slug: 'equation-word-problems' },

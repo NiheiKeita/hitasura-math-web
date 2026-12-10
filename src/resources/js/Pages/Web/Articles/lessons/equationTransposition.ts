@@ -28,6 +28,6 @@ export const equationTransposition: Lesson = {
         { question: '−3x＋2＝14を解こう。', answer: '−3x＝12、x＝−4。確認すると−3×(−4)＋2＝14になります。' },
         { question: 'x/4＋3＝5を解こう。', answer: '両辺から3を引いてx/4＝2、両辺を4倍してx＝8。先に両辺を4倍してx＋12＝20としても同じ答えです。' },
     ],
-    related: [{ href: '/articles/equation-word-problems', title: '文章題で方程式を立てる3つの手順' }, { href: '/articles/simultaneous-equations', title: '連立方程式の加減法で式を引ける理由' }],
+    related: [{ href: '/articles/algebraic-expression-rules', title: '文字式の表し方のルール' }, { href: '/articles/equation-word-problems', title: '文章題で方程式を立てる3つの手順' }, { href: '/articles/simultaneous-equations', title: '連立方程式の加減法で式を引ける理由' }],
     practice: '移項の符号で迷う式だけは、両辺に何を足したかを一行書いてみましょう。すべてを暗算するより、その一行を見直せるほうが間違いの原因をつかめます。',
 }

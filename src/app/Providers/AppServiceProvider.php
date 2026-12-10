@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Support\ArticleRegistry;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\ServiceProvider;
 use Inertia\Inertia;
@@ -13,7 +14,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(ArticleRegistry::class, fn () => new ArticleRegistry());
     }
 
     /**

@@ -9,8 +9,8 @@ import { initLocale } from '@/i18n'
 const appName = import.meta.env.VITE_APP_NAME || 'ひたすら数学'
 
 createInertiaApp({
-    // title: (title) => `${title} - ${appName}`,
-    title: (title) => `${title} ${appName}`,
+    // サーバー側 Seo::documentTitle() と同じ規則。
+    title: (title) => (title.includes(appName) ? title : `${title}｜${appName}`),
     resolve: (name) => resolvePageComponent(`./Pages/${name}/index.tsx`, import.meta.glob('./Pages/**/index.tsx')),
     setup({ el, App, props }) {
         initLocale()

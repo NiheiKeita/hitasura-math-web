@@ -27,6 +27,6 @@ export const quadraticDiscriminant: Lesson = {
         { question: 'x²＋x＋1＝0は実数解を持つ？', answer: 'D＝1−4＝−3＜0なので実数解を持ちません。' },
         { question: 'x²＋2x＋k＝0が実数解を持つkの範囲は？', answer: 'D＝4−4k≧0よりk≦1。重解も含むので等号をつけます。' },
     ],
-    related: [{ href: '/articles/completing-square', title: '平方完成と、放物線の頂点' }, { href: '/articles/inequality-sign', title: '不等式を負の数で割るときの注意' }],
+    related: [{ href: '/articles/quadratic-formula', title: '判別式が出てくる解の公式' }, { href: '/articles/completing-square', title: '平方完成と、放物線の頂点' }, { href: '/articles/inequality-sign', title: '不等式を負の数で割るときの注意' }],
     practice: 'まず「異なる2つ」「重解」「実数解を持つ」のどれかを囲み、D＞0、D＝0、D≧0へ翻訳してから計算してみましょう。',
 }

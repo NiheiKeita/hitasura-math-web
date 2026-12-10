@@ -28,6 +28,6 @@ export const similarityRatio: Lesson = {
         { question: '面積比4：49の相似な三角形の辺の比は？', answer: '正の平方根を取り2：7。長さなので負の値は使いません。' },
         { question: '相似比1：3の立体で、小さいほうの体積が5 cm³。大きいほうは？', answer: '体積比は1：27なので5×27＝135 cm³です。' },
     ],
-    related: [{ href: '/articles/proportion-inverse', title: '比と比例の関係を整理する' }, { href: '/articles/pythagorean-theorem', title: '図形の長さを求める別の道具、三平方の定理' }],
+    related: [{ href: '/articles/congruence-proof', title: '合同の証明の書き方' }, { href: '/articles/proportion-inverse', title: '比と比例の関係を整理する' }, { href: '/articles/pythagorean-theorem', title: '図形の長さを求める別の道具、三平方の定理' }],
     practice: '問題の最初に、聞かれている量へ「長さ」「面積」「体積」と書いてみてください。比を作る前のこの区別で、2乗・3乗の取り違えを防げます。',
 }

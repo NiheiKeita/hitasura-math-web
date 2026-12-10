@@ -27,15 +27,7 @@ export const Dashboard = React.memo(function Dashboard() {
             className="min-h-screen bg-white text-[#64748B]"
             style={{ fontFamily: '"Zen Kaku Gothic New", "Yu Gothic", sans-serif' }}
         >
-            <Head title={messages.dashboard.metaTitle}>
-                <meta name="description" content={messages.dashboard.metaDescription} />
-                <meta property="og:title" content={messages.dashboard.metaTitle} />
-                <meta property="og:description" content={messages.dashboard.metaDescription} />
-                <meta property="og:type" content="website" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content={messages.dashboard.metaTitle} />
-                <meta name="twitter:description" content={messages.dashboard.metaDescription} />
-            </Head>
+            <Head title={messages.dashboard.metaTitle} />
             <SiteHeader appStoreUrl={APP_STORE_URL} googlePlayUrl={GOOGLE_PLAY_URL} />
 
             <main>
